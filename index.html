@@ -21,7 +21,7 @@
   --bg:#0F1523; --surface:#182033; --surface2:#212B42; --line:#2E3A55;
   --text:#EEF2F8; --muted:#8E9BB5; --faint:#5C6883;
   --accent:#67AEDC; --accent-ink:#04203A; --brand:#015EA4; --accent-2:#8CC4E8;
-  --run:#FF9F5A; --lift:#C58CFF; --hockey:#5EEAD4; --bike:#FACC15; --good:#34D399; --bad:#F87171;
+  --run:#FF9F5A; --lift:#C58CFF; --hockey:#5EEAD4; --bike:#FACC15; --yard:#A3E635; --shower:#BAE6FD; --good:#34D399; --bad:#F87171;
   --display:"Barlow Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
   --body:"Barlow", "Segoe UI", system-ui, sans-serif;
   --r:14px;
@@ -93,7 +93,13 @@ input[type=number]{width:120px}
 .seg button.on.run{border-color:var(--run);color:var(--run);background:color-mix(in srgb,var(--run) 12%,var(--bg))}
 .seg button.on.hockey{border-color:var(--hockey);color:var(--hockey);background:color-mix(in srgb,var(--hockey) 12%,var(--bg))}
 .seg button.on.bike{border-color:var(--bike);color:var(--bike);background:color-mix(in srgb,var(--bike) 12%,var(--bg))}
+.seg button.on.yard{border-color:var(--yard);color:var(--yard);background:color-mix(in srgb,var(--yard) 12%,var(--bg))}
 .seg.four button{font-size:19px;padding:11px 6px}
+.seg.four button.yard{grid-column:1/-1}
+.btn.shower{width:100%;margin-top:8px;display:flex;align-items:center;justify-content:center;gap:8px;border-color:color-mix(in srgb,var(--shower) 45%,var(--line));color:var(--shower);font-family:var(--display);font-size:19px;letter-spacing:.04em;text-transform:uppercase}
+.btn.shower svg{width:22px;height:22px}
+.btn.shower{white-space:nowrap}
+.btn.shower.done{background:color-mix(in srgb,var(--shower) 12%,var(--bg))}
 .seg button.on.lift{border-color:var(--lift);color:var(--lift);background:color-mix(in srgb,var(--lift) 12%,var(--bg))}
 .mins{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
 .mins button{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 0;font-family:var(--display);font-weight:700;font-size:19px}
@@ -135,7 +141,8 @@ input[type=number]{width:120px}
 
 /* icons color */
 .i-run{color:var(--run)} .i-lift{color:var(--lift)} .i-hockey{color:var(--hockey)} .i-bike{color:var(--bike)}
-.i-run svg,.i-lift svg,.i-hockey svg,.i-bike svg{width:18px;height:18px}
+.i-yard{color:var(--yard)} .i-shower{color:var(--shower)}
+.i-run svg,.i-lift svg,.i-hockey svg,.i-bike svg,.i-yard svg,.i-shower svg{width:18px;height:18px}
 .fastweigh{border-top:1px solid var(--line);margin-top:16px;padding-top:14px}
 .progress-block{border-top:1px solid var(--line);margin-top:16px;padding-top:14px}
 .planned{opacity:.35}
@@ -266,6 +273,8 @@ const IC = {
   hockey:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3l6.2 14.2c.3.7 1 1.1 1.7 1.1H21"/><ellipse cx="6" cy="18.5" rx="3.2" ry="1.5" fill="currentColor" stroke="none"/></svg>',
   bike:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="16.5" r="3.5"/><circle cx="18.5" cy="16.5" r="3.5"/><path d="M5.5 16.5L9 9h6.5l3 7.5M9 9l3 7.5h-6.5M8 6h3M15 6.5h2.5l-2 2.5"/></svg>',
   bolt:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 2L4.5 13.5h6L9.5 22l9-11.5h-6z"/></svg>',
+  yard:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 3L9.5 13.5"/><path d="M6 11.5l5.5 5.5M4.5 13l3 3M8 9.5l6 6M4 15.5l2 2-2 3.5 3.5-2 2 2"/></svg>',
+  shower:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7"/><path d="M9.5 3.5L12 6l2.5-2.5M9.5 20.5L12 18l2.5 2.5M3.6 10.4l3.4.9-.9 3.4M20.4 10.4l-3.4.9.9 3.4"/></svg>',
   today:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/></svg>',
   cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
   trend:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 18l5-6 4 3.5 7.5-9"/><path d="M15.5 6.5H20V11"/></svg>',
@@ -275,15 +284,15 @@ const icon = (t, cls='') => `<span class="i-${t} ${cls}" style="display:inline-f
 
 /* ---------- defaults ---------- */
 const DEFAULTS = {
-  megaMult:2, runPerMin:2, liftPerMin:4, hockeyPerMin:2, bikePerMin:2, fastMinHours:16, fastBase:30, fastPerHour:5, weighIn:10,
+  megaMult:2, runPerMin:2, liftPerMin:4, hockeyPerMin:2, bikePerMin:2, yardPerMin:1, showerPts:20, fastMinHours:16, fastBase:30, fastPerHour:5, weighIn:10,
   weeklyTarget:500, challengeBonus:25, fastsGoal:5, weighGoal:6,
   plan:{1:'lift',2:'run',3:'run',4:'lift',5:'rest',6:'run',0:'rest'},
   rewards:[{id:'r1', name:'New running shoes (example — edit in Settings)', weeks:8}],
   goals:{weightLow:195,weightHigh:200,vo2Low:48,vo2High:50,hrvLow:75,hrvHigh:85,rhrLow:40,rhrHigh:44}
 };
 const MINS = [20,30,40,50,60,70,80,90];
-const WTYPES = [['run','Run'],['lift','Lift'],['hockey','Hockey'],['bike','Bike ride']];
-const wLabel = t => (WTYPES.find(x=>x[0]===t)||[t,'Workout'])[1];
+const WTYPES = [['run','Run'],['lift','Lift'],['hockey','Hockey'],['bike','Bike ride'],['yard','Yardwork']];
+const wLabel = t => t==='shower' ? 'Cold shower' : (WTYPES.find(x=>x[0]===t)||[t,'Workout'])[1];
 const DOW = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 const MON = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 
@@ -326,8 +335,8 @@ function fastPtsFor(h){
   const base = st().fastBase + Math.floor(h - st().fastMinHours) * st().fastPerHour;
   return h >= MEGA_H ? Math.round(base * megaMult()) : base;
 }
-const rateOf = t => t==='lift' ? st().liftPerMin : t==='hockey' ? (st().hockeyPerMin ?? 2) : t==='bike' ? (st().bikePerMin ?? 2) : st().runPerMin;
-const workoutPts = w => Math.round(w.min * rateOf(w.type));
+const rateOf = t => t==='lift' ? st().liftPerMin : t==='hockey' ? (st().hockeyPerMin ?? 2) : t==='bike' ? (st().bikePerMin ?? 2) : t==='yard' ? (st().yardPerMin ?? 1) : st().runPerMin;
+const workoutPts = w => w.type==='shower' ? (st().showerPts ?? 20) : Math.round(w.min * rateOf(w.type));
 const activeFast = () => Object.values(S.fasts).filter(f=>!f.end).sort((a,b)=>b.start-a.start)[0] || null;
 
 function dayInfo(k){
@@ -339,7 +348,7 @@ function dayInfo(k){
   const fastHit = fasts.some(f=>fastHours(f) >= st().fastMinHours);
   const pts = fasts.reduce((s,f)=>s+fastPts(f),0) + workouts.reduce((s,w)=>s+workoutPts(w),0) + (hasWeight ? st().weighIn : 0);
   return {k, day, fasts, workouts, hasWeight, weight:day.weight, bestFast, fastHit, pts,
-    lifts:workouts.filter(w=>w.type==='lift').length, runs:workouts.filter(w=>w.type!=='lift').length,
+    lifts:workouts.filter(w=>w.type==='lift').length, runs:workouts.filter(w=>['run','hockey','bike'].includes(w.type)).length,
     garmin: day.garmin || null, plan: st().plan[parseKey(k).getDay()] || 'rest'};
 }
 function planCounts(){ const v=Object.values(st().plan); return {lift:v.filter(x=>x==='lift').length, run:v.filter(x=>x==='run').length}; }
@@ -527,12 +536,13 @@ function quickLog(k){
   return `
   <div class="seg four">${WTYPES.map(([t,l])=>`<button class="${t} ${S.tapType===t?'on':''}" data-act="tapType" data-v="${t}">${IC[t]}${l}</button>`).join('')}</div>
   <div class="mins">${MINS.map(m=>`<button class="num ${S.tapMin===m?'on':''}" data-act="tapMin" data-v="${m}">${m}<small>min</small></button>`).join('')}</div>
-  <button class="btn primary block" data-act="logWorkout" data-k="${k}">Log ${wLabel(S.tapType).toLowerCase()} · ${S.tapMin} min · +${pts}</button>`;
+  <button class="btn primary block" data-act="logWorkout" data-k="${k}">Log ${wLabel(S.tapType).toLowerCase()} · ${S.tapMin} min · +${pts}</button>
+  ${(() => { const n = ((S.days[k]?.workouts)||[]).filter(w=>w.type==='shower').length; return `<button class="btn shower ${n?'done':''}" data-act="logShower" data-k="${k}">${IC.shower}Cold shower · +${st().showerPts ?? 20}${n?` <span class="num">✓${n>1?'×'+n:''}</span>`:''}</button>`; })()}`;
 }
 function workoutList(k){
   const w = (S.days[k]?.workouts)||[];
   if(!w.length) return '';
-  return `<div class="logs">${w.map((x,i)=>`<div class="log">${icon(x.type)}<div class="grow">${wLabel(x.type)} · ${x.min} min${x.at?` <span class="muted">· ${fmtTime(x.at)}</span>`:''}</div><span class="pts num">+${workoutPts(x)}</span><button class="btn small ghost danger" data-act="delWorkout" data-k="${k}" data-at="${x.at}">Remove</button></div>`).join('')}</div>`;
+  return `<div class="logs">${w.map((x,i)=>`<div class="log">${icon(x.type)}<div class="grow">${wLabel(x.type)}${x.type==='shower'?'':` · ${x.min} min`}${x.at?` <span class="muted">· ${fmtTime(x.at)}</span>`:''}</div><span class="pts num">+${workoutPts(x)}</span><button class="btn small ghost danger" data-act="delWorkout" data-k="${k}" data-at="${x.at}">Remove</button></div>`).join('')}</div>`;
 }
 function stripIcon(d, isFuture){
   if(d.workouts.length) return [...new Set(d.workouts.map(w=>w.type))].slice(0,2).map(t=>icon(t)).join('');
@@ -713,7 +723,7 @@ function calMonth(){
     <span class="row" style="gap:6px"><span class="fb hit" style="width:18px;height:4px;border-radius:4px;display:inline-block"></span>Fast won</span>
     <span class="row" style="gap:6px"><span class="fb miss" style="width:18px;height:4px;border-radius:4px;display:inline-block"></span>Fast short</span>
     <span class="row" style="gap:6px"><span class="fb mega" style="width:18px;height:4px;border-radius:4px;display:inline-block"></span>24h fast</span>
-    <span class="row" style="gap:4px">${icon('lift')}Lift</span><span class="row" style="gap:4px">${icon('run')}Run</span><span class="row" style="gap:4px">${icon('hockey')}Hockey</span><span class="row" style="gap:4px">${icon('bike')}Bike</span>
+    <span class="row" style="gap:4px">${icon('lift')}Lift</span><span class="row" style="gap:4px">${icon('run')}Run</span><span class="row" style="gap:4px">${icon('hockey')}Hockey</span><span class="row" style="gap:4px">${icon('bike')}Bike</span><span class="row" style="gap:4px">${icon('yard')}Yard</span><span class="row" style="gap:4px">${icon('shower')}Cold shower</span>
     <span class="row" style="gap:4px">${icon('lift','planned')}Planned</span><span class="row" style="gap:4px">${icon('run','missed')}Missed</span>
   </div>`;
 }
@@ -834,6 +844,8 @@ function viewSettings(){
       ${num('s-run','Run, pts per minute',s.runPerMin,0.5)}
       ${num('s-hockey','Hockey, pts per minute',s.hockeyPerMin ?? 2,0.5)}
       ${num('s-bike','Bike ride, pts per minute',s.bikePerMin ?? 2,0.5)}
+      ${num('s-yard','Yardwork, pts per minute',s.yardPerMin ?? 1,0.5)}
+      ${num('s-shower','Cold shower, points',s.showerPts ?? 20)}
       ${num('s-fmin','Winning fast, minimum hours',s.fastMinHours)}
       ${num('s-fbase','Winning fast, points',s.fastBase)}
       ${num('s-fhr','Bonus per extra hour fasted',s.fastPerHour)}
@@ -925,6 +937,7 @@ document.addEventListener('click', e => {
     case 'view': S.view=b.dataset.v; if(S.view==='cal') S.cursor=todayKey(); render(); scrollTo(0,0); break;
     case 'tapType': S.tapType=b.dataset.v; render(); break;
     case 'tapMin': S.tapMin=+b.dataset.v; render(); break;
+    case 'logShower': scoring(()=>commit({t:'wadd', k, w:{type:'shower', min:0, at:Date.now()}})); break;
     case 'logWorkout': scoring(()=>commit({t:'wadd', k, w:{type:S.tapType, min:S.tapMin, at:Date.now()}})); break;
     case 'delWorkout': armOrRun(b, ()=>{ commit({t:'wdel', k, at:+b.dataset.at}); render(); }); break;
     case 'saveWeight': { const v=parseFloat(val('w-'+k)); if(!isFinite(v)||v<50||v>600){ toast('Enter your weight in lbs'); break; } scoring(()=>setDay(k,{weight:Math.round(v*10)/10})); break; }
@@ -960,7 +973,7 @@ document.addEventListener('click', e => {
     case 'ghDisconnect': armOrRun(b, ()=>{ GH.cfg=null; LS.set('gh', null); setStatus('local'); render(); toast('Disconnected'); }); break;
     case 'saveSettings': {
       const s = S.settings;
-      Object.assign(s, {liftPerMin:numv('s-lift',s.liftPerMin), runPerMin:numv('s-run',s.runPerMin), hockeyPerMin:numv('s-hockey',s.hockeyPerMin ?? 2), bikePerMin:numv('s-bike',s.bikePerMin ?? 2), fastMinHours:numv('s-fmin',s.fastMinHours), fastBase:numv('s-fbase',s.fastBase), fastPerHour:numv('s-fhr',s.fastPerHour), megaMult:numv('s-mega',s.megaMult ?? 2), weighIn:numv('s-weigh',s.weighIn), weeklyTarget:numv('s-target',s.weeklyTarget), challengeBonus:numv('s-bonus',s.challengeBonus), fastsGoal:numv('s-fgoal',s.fastsGoal), weighGoal:numv('s-wgoal',s.weighGoal)});
+      Object.assign(s, {liftPerMin:numv('s-lift',s.liftPerMin), runPerMin:numv('s-run',s.runPerMin), hockeyPerMin:numv('s-hockey',s.hockeyPerMin ?? 2), bikePerMin:numv('s-bike',s.bikePerMin ?? 2), yardPerMin:numv('s-yard',s.yardPerMin ?? 1), showerPts:numv('s-shower',s.showerPts ?? 20), fastMinHours:numv('s-fmin',s.fastMinHours), fastBase:numv('s-fbase',s.fastBase), fastPerHour:numv('s-fhr',s.fastPerHour), megaMult:numv('s-mega',s.megaMult ?? 2), weighIn:numv('s-weigh',s.weighIn), weeklyTarget:numv('s-target',s.weeklyTarget), challengeBonus:numv('s-bonus',s.challengeBonus), fastsGoal:numv('s-fgoal',s.fastsGoal), weighGoal:numv('s-wgoal',s.weighGoal)});
       [0,1,2,3,4,5,6].forEach(d=>{ s.plan[d]=val('p-'+d)||s.plan[d]; });
       s.goals = {weightLow:numv('g-wl',s.goals.weightLow), weightHigh:numv('g-wh',s.goals.weightHigh), vo2Low:numv('g-vl',s.goals.vo2Low), vo2High:numv('g-vh',s.goals.vo2High), hrvLow:numv('g-hl',s.goals.hrvLow), hrvHigh:numv('g-hh',s.goals.hrvHigh), rhrLow:numv('g-rl',s.goals.rhrLow), rhrHigh:numv('g-rh',s.goals.rhrHigh)};
       saveSettings(); render(); toast('Settings saved'); break;
